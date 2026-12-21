@@ -32,3 +32,18 @@ function cleDuJour(date) {
 function jourDeLEntree(e) {
   return e.precepte ? new Date(`${e.date}T12:00:00`) : new Date(e.timestamp || e.date);
 }
+
+// Page restée ouverte : au retour un autre jour, elle se recharge à la bonne date.
+// Une saisie commencée est gardée : elle reste rattachée au jour où la page a été ouverte.
+function rechargerSiLeJourChange(cleActuelle, saisieCommencee) {
+  const ouverte = cleActuelle();
+  const verifier = () => {
+    if (document.visibilityState === 'visible' && cleActuelle() !== ouverte && !saisieCommencee()) location.reload();
+  };
+  document.addEventListener('visibilitychange', verifier);
+  window.addEventListener('pageshow', verifier);
+}
+
+function champsRemplis(zone) {
+  return [...document.querySelectorAll(`${zone} textarea, ${zone} input`)].some(c => c.value.trim());
+}

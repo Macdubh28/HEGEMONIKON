@@ -775,17 +775,8 @@ document.querySelectorAll('[data-trigger]').forEach(chip => {
 });
 
 // PAGE RESTÉE OUVERTE
-// Au retour un autre jour, la page se recharge à la bonne date.
-// Un examen commencé est gardé : il reste rattaché au jour où il a été ouvert.
-function examenCommence() {
-  return Boolean(pratique) || selectedTriggers.size > 0 ||
-    [...document.querySelectorAll('.form-container textarea, .form-container input')].some(c => c.value.trim());
-}
-function verifierJour() {
-  if (document.visibilityState === 'visible' && cleDuJour(jourDuSoir(new Date())) !== todayKey && !examenCommence()) location.reload();
-}
-document.addEventListener('visibilitychange', verifierJour);
-window.addEventListener('pageshow', verifierJour);
+rechargerSiLeJourChange(() => cleDuJour(jourDuSoir(new Date())),
+  () => Boolean(pratique) || selectedTriggers.size > 0 || champsRemplis('.form-container'));
 
 // SAVE ENTRY
 function saveEntry() {

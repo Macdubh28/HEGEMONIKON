@@ -529,6 +529,10 @@ steps.forEach(s => observer.observe(s));
 // Trigger first step immediately
 setTimeout(() => document.getElementById('step1').classList.add('visible'), 100);
 
+// PAGE RESTÉE OUVERTE
+rechargerSiLeJourChange(() => cleDuJour(new Date()),
+  () => Boolean(selectedVirtue) || champsRemplis('.steps-container'));
+
 // SAVE
 function saveMatin() {
   const entry = {
