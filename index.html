@@ -807,8 +807,8 @@ span.greek {
       <p class="hero-label"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAeCAYAAABdY8eZAAAEWUlEQVR4nO3be4iVRRjH8e+a1YogXYyuRH8UFdEFqUYoEP8xipGioIbtShfKoP+C0loqoyuUQVH+YVJSOZRK4BRE+UcRtGMXuwlhiIGVFdvFtLQyjUeejZellrN61t2z/j5wWN4578y8+y77nGfeZw6IiIiIiIiIiIiIiIiIiIiIiHS8rlZOqjnuGs6gIZWufTneeFRzXATcAFweUnlltK9HZDya2O4g1Gpwa/d449By4EqgjPaFiIxXE0b7AuR/vQ28FVLZpnskMsoZoOxbIZXfgdm67yIjZ2LN8VRgBXDKf7x/aEjlF8aAmuNxwEY/vCuk8qC3Wxb7CfB6SOWOmuNM4B7gDKAbWAfcG1J51c9/Djg/pHJiY+w+oD+kEv34YOB+X4JOBb4A5odUltccTwA2eNe5IZWHvc9RwEd2HpCAGX7OZAtmNccXfDzTHVL5w/ssA6YA00IqO/Z27pDKwn3yBxEZByx43Ak8ABzubXPs+Zy/xkTwMyGVr4HTgW+Amz3wDTgZOLbmeBDwGrDD2w4DfgOuG+Z0LwHXApcBR/rxspqjFSS+8uD6A3Bxo4/NdbQFPMAC6RJvH7jOG30c01Vz7PZjC9ZnWvBr09wi0iL759wWUrHsZCdjXEjlc+BR4HjgQm+z67bgaJXSv4CPPQDuDKlsD6mcF1K5pNU5ao7TgEuB+0IqffYhEFJ5xMed73N+BjwNTK85nuRdfwI2A4tDKluBdwdd+3bgvUbTYxbcQiqrQiq72jX3Xt9kkf3IhJDKLXQW+yf/FbjJDmqOlvX8CKz0QHK1L337a44WOIYr+M/3B7WvtqzS5zO2TeVvz9bMOcDjIZWfW5hjlmd4i0dhbhHp1CqwZ1cWOC6qOR4C9AAPWSZYc5zqWdYm4IiQylltLBAd4Fny7qVqSMWW4m8A19ccDwSuAhY0zh9qm8+t/nyvZ4TmFpE9DICdsOn4GQ8S9hxsVkjFijhmugU+YGlIpX+I/pOGeK+vMVbTuRZcrXjRaFvkz96WWtYWUtnS4n2cAzxpLy9stHtuEWlBM9OwbRe2hAw1x2dDKn8yRoVU1tUc3/HizdzGW2vtmaYFmJrjGuB7L5z0WtYVUvnWzzum5ph8k3HyCvjGmuOkkMqamuPzwLya44fAp8BtwGmAVZibVgLfecX3mkHvDdy/GTVHq1A3N3Rv8muy530rao5XhFS+bOPcIjKcAGgBr+a40CumM2uOvSGVJSP1jYw2jPeiLX2BPNAQUtlQc7zACwZrPQuzJfG8RvCb7MHDftctvuXkduAJwAJQ8OeLdwMvA7bMtsLD7JCKBd1/+bYV21ZjFXP7AGl6E1jvGdoCr/Y2+26tOdrS1bLX1TXHp0IqvW2aW0TGs5pjT81x8x70+6DmuLuCLCL7t44rgjTYlpEptmwdZj/b+H32CF2TiHSQTg6AtqRdP5zvytYcu3zPoJaMIiIiIiIiIiIiIiIiIiIiIiIiIiIidK5/ACNvwBjZVuIhAAAAAElFTkSuQmCC" alt="τὸ ἡγεμονικόν" style="height:0.9em;vertical-align:middle;margin-bottom:0.1em"> — La faculté directrice</p>
       <h1 class="hero-title">HEGEMONIKON</h1>
       <div class="hero-divider"></div>
-      <p class="hero-quote" id="heroQuote">« Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route. »</p>
-      <p class="hero-quote-author" id="heroAuthor">— Marc Aurèle, Pensées, V.20 (trad. Pierron, 1843)</p>
+      <p class="hero-quote" id="heroQuote"></p>
+      <p class="hero-quote-author" id="heroAuthor"></p>
 
       <div class="hero-trace">
         <div class="trace-card">
@@ -956,6 +956,7 @@ span.greek {
 
 </main>
 
+<script src="preceptes.js"></script>
 <script>
 // ═══════════════════════════════════════
 // MOBILE MENU
@@ -992,11 +993,10 @@ const CITATIONS = [
   { text: "En outre, souviens-toi que le seul temps qu'on vit, c'est le présent, un instant imperceptible ; le reste, ou on l'a vécu déjà, ou il est incertain.", author: "Marc Aurèle", source: "Pensées, III.10 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
 ];
 
-// Citation héro du jour
-const todayIdx = new Date().getDate() % CITATIONS.length;
-const heroC = CITATIONS[todayIdx];
-document.getElementById('heroQuote').textContent = `« ${heroC.text} »`;
-document.getElementById('heroAuthor').textContent = `— ${heroC.author}, ${heroC.source}`;
+// Précepte du jour, le même que le matin et le soir
+const precepte = preceptDuJour(new Date());
+document.getElementById('heroQuote').textContent = `« ${precepte.texte} »`;
+document.getElementById('heroAuthor').textContent = `— ${precepte.reference}`;
 
 // Grille de citations (8 aléatoires)
 function shuffleArray(arr) {
