@@ -377,7 +377,7 @@
   <div class="matin-hero">
     <p class="matin-time">Rituel matinal · Praemeditatio Malorum</p>
     <h1>RITUEL DU MATIN</h1>
-    <p class="matin-hero-sub">« Avant tout, pratique de dire à toi-même ce que tu vas faire. »</p>
+    <p class="matin-hero-sub">« Commence par te demander ce que tu veux être ; puis, après cela, fais ce que veut ton métier. » — Épictète, Entretiens, III.23 (trad. Courdaveaux, 1862)</p>
     <span class="matin-date" id="matinDate"></span>
   </div>
 
@@ -459,7 +459,7 @@
       <div class="step-body">
         <div class="memento-block">
           <p class="memento-label">Rappel stoïcien</p>
-          <p class="memento-text">« Tu pourrais quitter la vie en ce moment même. Laisse cela déterminer ce que tu fais, ce que tu dis, ce que tu penses. » — Marc Aurèle</p>
+          <p class="memento-text">« Règle chacune de tes actions et de tes pensées sur cette réflexion : Il est possible que je sorte à l'instant de cette vie. » — Marc Aurèle, Pensées, II.11 (trad. Pierron, 1843)</p>
         </div>
         <textarea rows="3" id="mementomori" placeholder="Ce qui mérite vraiment mon attention et mon énergie aujourd'hui..."></textarea>
       </div>
@@ -504,14 +504,14 @@ const dateStr = now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric',
 document.getElementById('matinDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
 
 // CITATION DU MATIN
+// Textes relus dans bibliotheque-ghost/01-sources/. Pas de source, pas de citation.
 const MORNING_QUOTES = [
-  { text: "Au lever du jour, dis-toi : je rencontrerai des indiscrets, des ingrats, des arrogants, des envieux, des insociaux. Ils n'ont aucun pouvoir sur toi.", author: "Marc Aurèle, Méditations" },
-  { text: "Commence chaque journée comme si ta vie entière en dépendait. Car elle en dépend.", author: "Sénèque, Lettres à Lucilius" },
-  { text: "Ne cherche pas que les choses arrivent comme tu le veux. Désire qu'elles arrivent comme elles arrivent — et tu seras en paix.", author: "Épictète, Manuel" },
-  { text: "Demande-toi à chaque instant : est-ce nécessaire ? Sinon, laisse-le.", author: "Marc Aurèle, Méditations" },
-  { text: "La plus grande puissance est de te dominer toi-même.", author: "Sénèque" },
-  { text: "Ce qui te trouble n'est pas la réalité, mais ton jugement sur la réalité. Et le jugement dépend de toi.", author: "Épictète, Manuel" },
-  { text: "Agis. Puis laisse aller. Le reste n'est pas en ton pouvoir.", author: "Marc Aurèle, Méditations" },
+  { text: "Il faut, le matin, commencer par se dire à soi-même : Je vais me rencontrer avec un indiscret, un ingrat, un insolent, un fourbe, un envieux, un homme insociable.", author: "Marc Aurèle, Pensées, II.1 (trad. Pierron, 1843)" },
+  { text: "Disposons donc chacune de nos journées comme si elle fermait la marche, comme si elle achevait et complétait notre vie.", author: "Sénèque, Lettres à Lucilius, XII (trad. Baillard, 1861)" },
+  { text: "Ne demande pas que ce qui arrive arrive comme tu le veux, mais veux ce qui arrive comme il arrive, et tu couleras une vie heureuse.", author: "Épictète, Manuel, VIII (trad. Guyau, 1875)" },
+  { text: "Par conséquent il faut, sur chaque chose, se faire cette question : Ceci n'est-il point chose sans nécessité ?", author: "Marc Aurèle, Pensées, IV.24 (trad. Pierron, 1843)" },
+  { text: "L'empire sur soi-même est le plus grand de tous les empires.", author: "Sénèque, Lettres à Lucilius, CXIII (trad. Baillard, 1861)" },
+  { text: "Ce qui trouble les hommes, ce ne sont pas les choses, mais leurs opinions sur les choses.", author: "Épictète, Manuel, V (trad. Guyau, 1875)" },
 ];
 
 const idx = now.getDate() % MORNING_QUOTES.length;
