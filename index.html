@@ -249,8 +249,8 @@
       animation: fadeUp 1s 0.8s ease both;
     }
 
-    /* STREAK HERO */
-    .hero-streak {
+    /* TRACE HERO */
+    .hero-trace {
       display: flex;
       gap: 24px;
       justify-content: center;
@@ -259,7 +259,7 @@
       flex-wrap: wrap;
     }
 
-    .streak-card {
+    .trace-card {
       background: rgba(201,168,76,0.05);
       border: 1px solid rgba(201,168,76,0.2);
       padding: 20px 32px;
@@ -268,7 +268,7 @@
       overflow: hidden;
     }
 
-    .streak-card::before {
+    .trace-card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -276,7 +276,7 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    .streak-number {
+    .trace-number {
       font-family: 'Cinzel', serif;
       font-size: 2.4rem;
       font-weight: 900;
@@ -285,7 +285,7 @@
       display: block;
     }
 
-    .streak-label {
+    .trace-label {
       font-family: 'Montserrat', sans-serif;
       font-size: 0.55rem;
       letter-spacing: 0.2em;
@@ -588,14 +588,13 @@
     }
 
     .cal-day.today {
-      background: rgba(201,168,76,0.25);
       border-color: var(--gold);
       color: var(--gold);
       box-shadow: 0 0 12px rgba(201,168,76,0.3);
     }
 
-    .cal-day.future {
-      opacity: 0.3;
+    .cal-day.today.done {
+      background: rgba(201,168,76,0.25);
     }
 
     /* ═══════════════════════════════════════
@@ -685,8 +684,8 @@
 
       .hero-title { font-size: 2.8rem; }
 
-      .hero-streak { gap: 12px; }
-      .streak-card { padding: 16px 24px; }
+      .hero-trace { gap: 12px; }
+      .trace-card { padding: 16px 24px; }
 
       .section { padding: 48px 24px; }
 
@@ -811,18 +810,10 @@ span.greek {
       <p class="hero-quote" id="heroQuote">« Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route. »</p>
       <p class="hero-quote-author" id="heroAuthor">— Marc Aurèle, Pensées, V.20 (trad. Pierron, 1843)</p>
 
-      <div class="hero-streak">
-        <div class="streak-card">
-          <span class="streak-number" id="streakCount">0</span>
-          <span class="streak-label">Jours consécutifs</span>
-        </div>
-        <div class="streak-card">
-          <span class="streak-number" id="totalEntries">0</span>
-          <span class="streak-label">Entrées totales</span>
-        </div>
-        <div class="streak-card">
-          <span class="streak-number" id="masteryLevel">I</span>
-          <span class="streak-label">Niveau de maîtrise</span>
+      <div class="hero-trace">
+        <div class="trace-card">
+          <span class="trace-number" id="joursPratiques">0</span>
+          <span class="trace-label">Jours pratiqués</span>
         </div>
       </div>
 
@@ -905,8 +896,8 @@ span.greek {
       <div>
         <div class="calendar-mini" id="calendarMini"></div>
         <p style="font-family:'Montserrat',sans-serif; font-size:0.55rem; color:var(--text-dim); letter-spacing:0.12em; text-transform:uppercase; margin-top:16px;">
-          <span style="color:var(--gold);">■</span> Complété &nbsp;
-          <span style="color:var(--text-dim);">■</span> À venir
+          <span style="color:var(--gold);">■</span> Pratiqué &nbsp;
+          <span style="color:var(--text-dim);">■</span> Sans pratique
         </p>
       </div>
       <div style="flex:1; min-width:200px;">
@@ -1033,49 +1024,24 @@ shown.forEach(c => {
 });
 
 // ═══════════════════════════════════════
-// STREAK & STATS (localStorage)
+// JOURS PRATIQUÉS (localStorage)
+// Doctrine, section 8 : une trace, pas de série ni de score.
 // ═══════════════════════════════════════
-function computeStreak() {
-  const entries = JSON.parse(localStorage.getItem('hegemonikon_entries') || '[]');
-  if (!entries.length) return { streak: 0, total: entries.length };
-
-  const dates = [...new Set(entries.map(e => e.date || e.timestamp?.split('T')[0]))].sort().reverse();
-  const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-  let streak = 0;
-  let current = (dates[0] === today || dates[0] === yesterday) ? new Date(dates[0]) : null;
-
-  if (!current) return { streak: 0, total: entries.length };
-
-  for (const d of dates) {
-    const diff = (current - new Date(d)) / 86400000;
-    if (diff <= 1) { streak++; current = new Date(d); }
-    else break;
-  }
-
-  return { streak, total: entries.length };
+// Un jour pratiqué = un rituel du matin ou un examen du soir enregistré ce jour-là.
+function joursPratiques() {
+  const lire = cle => JSON.parse(localStorage.getItem(cle) || '[]');
+  return new Set([...lire('hegemonikon_entries'), ...lire('hegemonikon_matin')]
+    .map(e => e.date || e.timestamp?.split('T')[0])
+    .filter(Boolean));
 }
 
-function getMasteryLevel(total) {
-  if (total >= 100) return 'V';
-  if (total >= 50) return 'IV';
-  if (total >= 20) return 'III';
-  if (total >= 7) return 'II';
-  return 'I';
-}
-
-const stats = computeStreak();
-document.getElementById('streakCount').textContent = stats.streak;
-document.getElementById('totalEntries').textContent = stats.total;
-document.getElementById('masteryLevel').textContent = getMasteryLevel(stats.total);
+document.getElementById('joursPratiques').textContent = joursPratiques().size;
 
 // ═══════════════════════════════════════
 // CALENDRIER 28 JOURS
 // ═══════════════════════════════════════
 function buildCalendar() {
-  const entries = JSON.parse(localStorage.getItem('hegemonikon_entries') || '[]');
-  const doneDates = new Set(entries.map(e => e.date || e.timestamp?.split('T')[0]));
+  const doneDates = joursPratiques();
   const today = new Date().toISOString().split('T')[0];
   const cal = document.getElementById('calendarMini');
 
@@ -1086,11 +1052,8 @@ function buildCalendar() {
     const div = document.createElement('div');
     div.className = 'cal-day';
 
-    if (dateStr === today) {
-      div.classList.add('today');
-    } else if (doneDates.has(dateStr)) {
-      div.classList.add('done');
-    }
+    if (dateStr === today) div.classList.add('today');
+    if (doneDates.has(dateStr)) div.classList.add('done');
 
     div.textContent = day;
     cal.appendChild(div);

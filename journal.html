@@ -296,43 +296,9 @@
       font-style: italic;
     }
 
-    /* MASTERY SLIDER */
-    .mastery-block {
-      margin-bottom: 40px;
-    }
-
-    .mastery-track {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .mastery-dot {
-      flex: 1;
-      height: 4px;
-      background: var(--dark-border);
-      cursor: pointer;
-      transition: background 0.2s;
-      border-radius: 2px;
-    }
-
-    .mastery-dot.active {
-      background: var(--gold);
-    }
-
-    .mastery-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 8px;
-    }
-
-    .mastery-labels span {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.5rem;
-      color: var(--text-dim);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
+    /* PRÉCEPTE DU JOUR */
+    .pratique-choix { display: flex; gap: 8px; margin: 12px 0; }
+    .pratique-choix .trigger-chip { flex: 1; min-height: 44px; }
 
     /* TRIGGERS */
     .triggers-block { margin-bottom: 40px; }
@@ -671,30 +637,18 @@
       <textarea id="q4" rows="3" placeholder="Demain, je choisis de..."></textarea>
     </div>
 
-    <!-- NIVEAU DE MAÎTRISE -->
-    <div class="mastery-block question-block">
+    <!-- PRÉCEPTE DU JOUR -->
+    <div class="question-block">
       <div class="question-label">
         <span class="question-num">V</span>
-        <span class="question-text">Niveau de maîtrise aujourd'hui</span>
+        <span class="question-text">Le précepte du jour</span>
       </div>
-      <p class="question-hint">Pas un jugement — une observation honnête.</p>
-      <div class="mastery-track" id="masteryTrack">
-        <div class="mastery-dot" data-val="1"></div>
-        <div class="mastery-dot" data-val="2"></div>
-        <div class="mastery-dot" data-val="3"></div>
-        <div class="mastery-dot" data-val="4"></div>
-        <div class="mastery-dot" data-val="5"></div>
-        <div class="mastery-dot" data-val="6"></div>
-        <div class="mastery-dot" data-val="7"></div>
-        <div class="mastery-dot" data-val="8"></div>
-        <div class="mastery-dot" data-val="9"></div>
-        <div class="mastery-dot" data-val="10"></div>
+      <p class="question-hint">Fait ou pas fait. Puis ce qui a résisté.</p>
+      <div class="pratique-choix">
+        <button type="button" class="trigger-chip" data-pratique="fait" aria-pressed="false">Fait</button>
+        <button type="button" class="trigger-chip" data-pratique="pas-fait" aria-pressed="false">Pas fait</button>
       </div>
-      <div class="mastery-labels">
-        <span>Perturbé</span>
-        <span id="masteryValue" style="color:var(--gold);">— / 10</span>
-        <span>Imperturbable</span>
-      </div>
+      <textarea id="resistance" rows="2" placeholder="Ce qui a résisté..."></textarea>
     </div>
 
     <!-- DÉCLENCHEURS -->
@@ -778,20 +732,23 @@ if (todayEntry) document.getElementById('alreadySaved').style.display = 'block';
   });
 });
 
-// MASTERY DOTS
-let masteryValue = 0;
-const dots = document.querySelectorAll('.mastery-dot');
-dots.forEach(dot => {
-  dot.addEventListener('click', () => {
-    masteryValue = parseInt(dot.dataset.val);
-    dots.forEach(d => d.classList.toggle('active', parseInt(d.dataset.val) <= masteryValue));
-    document.getElementById('masteryValue').textContent = masteryValue + ' / 10';
+// PRÉCEPTE DU JOUR
+let pratique = '';
+const pratiqueChips = document.querySelectorAll('[data-pratique]');
+function setPratique(valeur) {
+  pratique = valeur;
+  pratiqueChips.forEach(c => {
+    const actif = c.dataset.pratique === valeur;
+    c.classList.toggle('selected', actif);
+    c.setAttribute('aria-pressed', actif);
   });
-});
+}
+pratiqueChips.forEach(c => c.addEventListener('click', () =>
+  setPratique(pratique === c.dataset.pratique ? '' : c.dataset.pratique)));
 
 // TRIGGERS
 const selectedTriggers = new Set();
-document.querySelectorAll('.trigger-chip').forEach(chip => {
+document.querySelectorAll('[data-trigger]').forEach(chip => {
   chip.addEventListener('click', () => {
     const t = chip.dataset.trigger;
     if (selectedTriggers.has(t)) { selectedTriggers.delete(t); chip.classList.remove('selected'); }
@@ -805,7 +762,9 @@ function saveEntry() {
   const q2 = document.getElementById('q2').value.trim();
   const q3 = document.getElementById('q3').value.trim();
 
-  if (!q1 && !q2 && !q3) {
+  const resistance = document.getElementById('resistance').value.trim();
+
+  if (!q1 && !q2 && !q3 && !pratique && !resistance) {
     document.getElementById('q1').focus();
     document.getElementById('q1').style.borderColor = 'var(--gold)';
     setTimeout(() => document.getElementById('q1').style.borderColor = '', 2000);
@@ -822,7 +781,8 @@ function saveEntry() {
     timestamp: new Date().toISOString(),
     q1, q2, q3,
     intention: document.getElementById('q4').value.trim(),
-    mastery: masteryValue,
+    pratique,
+    resistance,
     triggers,
     wisdom: document.getElementById('q5').value.trim(),
   };
@@ -837,13 +797,11 @@ function saveEntry() {
   setTimeout(() => toast.classList.remove('show'), 3000);
 
   // Clear form
-  ['q1','q2','q3','q4','q5'].forEach(id => document.getElementById(id).value = '');
+  ['q1','q2','q3','q4','q5','resistance'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('triggerCustom').value = '';
   selectedTriggers.clear();
-  document.querySelectorAll('.trigger-chip').forEach(c => c.classList.remove('selected'));
-  dots.forEach(d => d.classList.remove('active'));
-  masteryValue = 0;
-  document.getElementById('masteryValue').textContent = '— / 10';
+  document.querySelectorAll('[data-trigger]').forEach(c => c.classList.remove('selected'));
+  setPratique('');
   document.getElementById('alreadySaved').style.display = 'block';
 
   renderRecent();
@@ -862,12 +820,12 @@ function renderRecent() {
   list.innerHTML = all.slice(0, 5).map(e => {
     const d = new Date(e.timestamp || e.date);
     const dateLabel = d.toLocaleDateString('fr-FR', { weekday:'short', day:'numeric', month:'short' });
-    const preview = e.q1 || e.q2 || e.q3 || '—';
+    const preview = e.q1 || e.q2 || e.q3 || e.resistance || '—';
     return `
       <div class="entry-item">
         <div class="entry-item-header">
           <span class="entry-item-date">${dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1)}</span>
-          <span class="entry-item-level">${e.mastery ? 'Maîtrise ' + e.mastery + '/10' : ''}</span>
+          <span class="entry-item-level">${{ 'fait': 'Fait', 'pas-fait': 'Pas fait' }[e.pratique] || ''}</span>
         </div>
         <div class="entry-item-preview">${preview}</div>
       </div>
