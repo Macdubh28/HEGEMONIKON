@@ -47,7 +47,7 @@
     .content { padding:60px; max-width:900px; }
 
     /* STATS ROW */
-    .stats-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--dark-border); margin-bottom:60px; }
+    .stats-row { display:grid; grid-template-columns:1fr; gap:1px; background:var(--dark-border); margin-bottom:60px; }
     .stat-card { background:var(--dark-card); padding:28px 24px; text-align:center; position:relative; overflow:hidden; }
     .stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
     .stat-number { font-family:'Cinzel',serif; font-size:2.4rem; font-weight:900; color:var(--gold); line-height:1; display:block; }
@@ -67,21 +67,12 @@
     .cal-day.done { background:rgba(201,168,76,0.1); border-color:rgba(201,168,76,0.3); }
     .cal-day.done .cal-day-num { color:var(--text); }
     .cal-day.done .cal-day-dot { background:var(--gold); }
-    .cal-day.today { background:rgba(201,168,76,0.18); border-color:var(--gold); box-shadow:0 0 16px rgba(201,168,76,0.15); }
+    .cal-day.today { border-color:var(--gold); box-shadow:0 0 16px rgba(201,168,76,0.15); }
     .cal-day.today .cal-day-num { color:var(--gold); font-weight:500; }
-    .cal-day.today .cal-day-dot { background:var(--gold-light); }
-    .cal-day.future { opacity:0.25; }
+    .cal-day.today.done { background:rgba(201,168,76,0.18); }
     .cal-legend { display:flex; gap:24px; margin-top:16px; }
     .cal-legend-item { display:flex; align-items:center; gap:8px; font-family:'Montserrat',sans-serif; font-size:0.5rem; color:var(--text-dim); letter-spacing:0.12em; text-transform:uppercase; }
     .cal-legend-dot { width:8px; height:8px; border-radius:1px; }
-
-    /* MASTERY CHART */
-    .chart-section { margin-bottom:60px; }
-    .chart-bars { display:flex; align-items:flex-end; gap:4px; height:120px; }
-    .chart-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
-    .chart-bar { width:100%; background:var(--dark-card); border:1px solid var(--dark-border); position:relative; transition:height 0.5s ease; min-height:4px; }
-    .chart-bar.filled { background:rgba(201,168,76,0.2); border-color:rgba(201,168,76,0.4); }
-    .chart-bar-label { font-family:'Montserrat',sans-serif; font-size:0.45rem; color:var(--text-dim); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 
     /* TRIGGERS */
     .triggers-section { margin-bottom:60px; }
@@ -92,29 +83,6 @@
     .trigger-bar-fill { height:100%; background:var(--gold-dim); transition:width 0.8s ease; }
     .trigger-count { font-family:'Cinzel',serif; font-size:0.6rem; color:var(--gold-dim); min-width:24px; text-align:right; }
 
-    /* MASTERY LEVEL */
-    .mastery-section { margin-bottom:60px; }
-    .mastery-levels { display:flex; flex-direction:column; gap:1px; background:var(--dark-border); }
-    .mastery-level-row { background:var(--dark-card); padding:20px 24px; display:flex; align-items:center; gap:20px; transition:background 0.2s; }
-    .mastery-level-row.current { background:#141210; border-left:2px solid var(--gold); }
-    .mastery-level-row:hover { background:#141210; }
-    .mastery-level-num { font-family:'Cinzel',serif; font-size:1.2rem; font-weight:900; color:var(--gold-dim); min-width:32px; }
-    .mastery-level-row.current .mastery-level-num { color:var(--gold); }
-    .mastery-level-info { flex:1; }
-    .mastery-level-name { font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:0.15em; color:var(--text); text-transform:uppercase; margin-bottom:4px; }
-    .mastery-level-row.current .mastery-level-name { color:var(--gold); }
-    .mastery-level-desc { font-family:'Crimson Text',serif; font-size:0.9rem; font-style:italic; color:var(--text-muted); }
-    .mastery-level-req { font-family:'Montserrat',sans-serif; font-size:0.5rem; color:var(--text-dim); letter-spacing:0.12em; text-transform:uppercase; min-width:80px; text-align:right; }
-    .mastery-level-row.current .mastery-level-req { color:var(--gold-dim); }
-
-    /* PROGRESS TO NEXT */
-    .progress-next { background:var(--dark-card); border:1px solid var(--dark-border); padding:24px; margin-bottom:60px; }
-    .progress-next-label { font-family:'Montserrat',sans-serif; font-size:0.55rem; letter-spacing:0.2em; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px; }
-    .progress-bar-track { height:4px; background:var(--dark-border); margin-bottom:8px; }
-    .progress-bar-fill { height:100%; background:linear-gradient(90deg, var(--gold-dim), var(--gold)); transition:width 1s ease; }
-    .progress-bar-labels { display:flex; justify-content:space-between; }
-    .progress-bar-labels span { font-family:'Montserrat',sans-serif; font-size:0.5rem; color:var(--text-dim); letter-spacing:0.1em; }
-
     @media (max-width: 768px) {
       .menu-toggle { display:flex; }
       #sidebar { transform:translateX(-100%); width:280px; }
@@ -122,7 +90,6 @@
       #main { margin-left:0; }
       .page-header { padding:70px 24px 32px; }
       .content { padding:40px 24px; }
-      .stats-row { grid-template-columns:repeat(2, 1fr); }
       .calendar-grid { gap:4px; }
       .trigger-name { min-width:80px; font-size:0.5rem; }
     }
@@ -162,32 +129,8 @@
     <!-- STATS -->
     <div class="stats-row">
       <div class="stat-card">
-        <span class="stat-number" id="statStreak">0</span>
-        <span class="stat-label">Jours consécutifs</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number" id="statTotal">0</span>
-        <span class="stat-label">Entrées totales</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number" id="statAvgMastery">—</span>
-        <span class="stat-label">Maîtrise moyenne</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number" id="statLevel">I</span>
-        <span class="stat-label">Niveau actuel</span>
-      </div>
-    </div>
-
-    <!-- PROGRESS TO NEXT LEVEL -->
-    <div class="progress-next" id="progressNext">
-      <p class="progress-next-label" id="progressLabel">Progression vers le niveau II</p>
-      <div class="progress-bar-track">
-        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
-      </div>
-      <div class="progress-bar-labels">
-        <span id="progressCurrent">0 entrées</span>
-        <span id="progressGoal">7 entrées</span>
+        <span class="stat-number" id="joursPratiques">0</span>
+        <span class="stat-label">Jours pratiqués</span>
       </div>
     </div>
 
@@ -199,19 +142,10 @@
       </div>
       <div class="calendar-grid" id="calGrid"></div>
       <div class="cal-legend">
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(201,168,76,0.3);"></div>Complété</div>
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--gold);border-radius:50%;"></div>Aujourd'hui</div>
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--dark-border);"></div>À venir</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(201,168,76,0.3);"></div>Pratiqué</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot" style="border:1px solid var(--gold);"></div>Aujourd'hui</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--dark-border);"></div>Sans pratique</div>
       </div>
-    </div>
-
-    <!-- MASTERY CHART -->
-    <div class="chart-section">
-      <div class="section-title-row">
-        <span class="section-title">Maîtrise — 14 derniers jours</span>
-        <div class="section-line"></div>
-      </div>
-      <div class="chart-bars" id="masteryChart"></div>
     </div>
 
     <!-- TRIGGERS -->
@@ -223,15 +157,6 @@
       <div class="triggers-chart" id="triggersChart">
         <p style="font-family:'Crimson Text',serif;font-style:italic;color:var(--text-dim);font-size:0.95rem;">Aucun déclencheur enregistré pour l'instant.</p>
       </div>
-    </div>
-
-    <!-- MASTERY LEVELS -->
-    <div class="mastery-section">
-      <div class="section-title-row">
-        <span class="section-title">Niveaux de Maîtrise</span>
-        <div class="section-line"></div>
-      </div>
-      <div class="mastery-levels" id="masteryLevels"></div>
     </div>
 
   </div>
@@ -249,54 +174,20 @@ overlay.addEventListener('click', () => { sidebar.classList.remove('open'); over
 const entries = JSON.parse(localStorage.getItem('hegemonikon_entries') || '[]');
 const today = new Date().toISOString().split('T')[0];
 
-// STREAK
-function computeStreak() {
-  if (!entries.length) return 0;
-  const dates = [...new Set(entries.map(e => e.date || e.timestamp?.split('T')[0]))].sort().reverse();
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-  if (dates[0] !== today && dates[0] !== yesterday) return 0;
-  let streak = 0;
-  let current = new Date(dates[0]);
-  for (const d of dates) {
-    const diff = Math.round((current - new Date(d)) / 86400000);
-    if (diff <= 1) { streak++; current = new Date(d); }
-    else break;
-  }
-  return streak;
+// JOURS PRATIQUÉS
+// Doctrine, section 8 : une trace, pas de série ni de score.
+// Un jour pratiqué = un rituel du matin ou un examen du soir enregistré ce jour-là.
+function joursPratiques() {
+  const lire = cle => JSON.parse(localStorage.getItem(cle) || '[]');
+  return new Set([...lire('hegemonikon_entries'), ...lire('hegemonikon_matin')]
+    .map(e => e.date || e.timestamp?.split('T')[0])
+    .filter(Boolean));
 }
 
-function getMasteryLevel(total) {
-  if (total >= 100) return { num:'V', name:'Sage', req:100, next:null };
-  if (total >= 50) return { num:'IV', name:'Philosophe', req:50, next:100 };
-  if (total >= 20) return { num:'III', name:'Disciple', req:20, next:50 };
-  if (total >= 7) return { num:'II', name:'Aspirant', req:7, next:20 };
-  return { num:'I', name:'Novice', req:0, next:7 };
-}
-
-const streak = computeStreak();
-const total = entries.length;
-const level = getMasteryLevel(total);
-const masteries = entries.filter(e => e.mastery).map(e => e.mastery);
-const avgMastery = masteries.length ? (masteries.reduce((a,b) => a+b, 0) / masteries.length).toFixed(1) : null;
-
-document.getElementById('statStreak').textContent = streak;
-document.getElementById('statTotal').textContent = total;
-document.getElementById('statAvgMastery').textContent = avgMastery || '—';
-document.getElementById('statLevel').textContent = level.num;
-
-// PROGRESS BAR
-if (level.next) {
-  const pct = Math.min(100, Math.round(((total - level.req) / (level.next - level.req)) * 100));
-  document.getElementById('progressLabel').textContent = `Progression vers le niveau ${getMasteryLevel(level.next).num}`;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressCurrent').textContent = total + ' entrées';
-  document.getElementById('progressGoal').textContent = level.next + ' entrées';
-} else {
-  document.getElementById('progressNext').innerHTML = '<p style="font-family:\'Cinzel\',serif;font-size:0.7rem;color:var(--gold);letter-spacing:0.2em;">✦ NIVEAU MAXIMUM ATTEINT</p>';
-}
+const doneDates = joursPratiques();
+document.getElementById('joursPratiques').textContent = doneDates.size;
 
 // CALENDAR 28 DAYS
-const doneDates = new Set(entries.map(e => e.date || e.timestamp?.split('T')[0]));
 const cal = document.getElementById('calGrid');
 for (let i = 27; i >= 0; i--) {
   const d = new Date(Date.now() - i * 86400000);
@@ -304,27 +195,9 @@ for (let i = 27; i >= 0; i--) {
   const div = document.createElement('div');
   div.className = 'cal-day';
   if (ds === today) div.classList.add('today');
-  else if (doneDates.has(ds)) div.classList.add('done');
-  else if (ds > today) div.classList.add('future');
+  if (doneDates.has(ds)) div.classList.add('done');
   div.innerHTML = `<span class="cal-day-num">${d.getDate()}</span><div class="cal-day-dot"></div>`;
   cal.appendChild(div);
-}
-
-// MASTERY CHART — 14 days
-const chart = document.getElementById('masteryChart');
-for (let i = 13; i >= 0; i--) {
-  const d = new Date(Date.now() - i * 86400000);
-  const ds = d.toISOString().split('T')[0];
-  const dayEntries = entries.filter(e => (e.date || e.timestamp?.split('T')[0]) === ds);
-  const val = dayEntries.length ? (dayEntries.reduce((a,b) => a + (b.mastery||0), 0) / dayEntries.length) : 0;
-  const pct = val ? (val / 10 * 100) : 0;
-  const wrap = document.createElement('div');
-  wrap.className = 'chart-bar-wrap';
-  wrap.innerHTML = `
-    <div class="chart-bar ${val ? 'filled' : ''}" style="height:${Math.max(4, pct)}%;"></div>
-    <span class="chart-bar-label">${d.getDate()}/${d.getMonth()+1}</span>
-  `;
-  chart.appendChild(wrap);
 }
 
 // TRIGGERS CHART
@@ -348,27 +221,6 @@ if (sortedTriggers.length) {
     </div>
   `).join('');
 }
-
-// MASTERY LEVELS
-const LEVELS = [
-  { num:'I', name:'Novice', desc:'Le chemin commence ici. Chaque pas compte.', req:'0 entrées' },
-  { num:'II', name:'Aspirant', desc:'La discipline prend racine. Tu reviens.', req:'7 entrées' },
-  { num:'III', name:'Disciple', desc:'La pratique devient habitude. L\'âme se forge.', req:'20 entrées' },
-  { num:'IV', name:'Philosophe', desc:'La constance est acquise. Tu transmets.', req:'50 entrées' },
-  { num:'V', name:'Sage', desc:'L\'hégémonikon gouverne. La maîtrise est totale.', req:'100 entrées' },
-];
-
-const levelsEl = document.getElementById('masteryLevels');
-levelsEl.innerHTML = LEVELS.map(l => `
-  <div class="mastery-level-row ${l.num === level.num ? 'current' : ''}">
-    <span class="mastery-level-num">${l.num}</span>
-    <div class="mastery-level-info">
-      <div class="mastery-level-name">${l.name} ${l.num === level.num ? '← Tu es ici' : ''}</div>
-      <div class="mastery-level-desc">${l.desc}</div>
-    </div>
-    <span class="mastery-level-req">${l.req}</span>
-  </div>
-`).join('');
 </script>
 </body>
 </html>
