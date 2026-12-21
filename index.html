@@ -235,7 +235,8 @@
       font-style: italic;
       color: var(--text);
       line-height: 1.7;
-      margin-bottom: 10px;
+      max-width: calc(100vw - 48px);
+      margin: 0 auto 10px;
       animation: fadeUp 1s 0.6s ease both;
     }
 
@@ -479,8 +480,8 @@
 
     .citation-source {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.5rem;
-      color: var(--text-dim);
+      font-size: 0.6rem;
+      color: var(--gold-dim);
       letter-spacing: 0.1em;
       margin-top: 2px;
     }
@@ -637,11 +638,12 @@
 
     .maxim-source {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.5rem;
-      color: var(--text-dim);
+      font-size: 0.6rem;
+      color: var(--gold-dim);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      min-width: 80px;
+      width: 200px;
+      line-height: 1.6;
       text-align: right;
       padding-top: 5px;
     }
@@ -697,8 +699,9 @@
         gap: 12px;
       }
 
-      .maxim-item { padding: 20px 16px; gap: 12px; }
-      .maxim-source { display: none; }
+      .maxim-item { padding: 20px 16px; gap: 12px; flex-wrap: wrap; }
+      .maxim-text { flex: 1 1 calc(100% - 60px); }
+      .maxim-source { width: 100%; text-align: left; padding: 0 0 0 44px; }
 
       .calendar-mini {
         max-width: 100%;
@@ -805,8 +808,8 @@ span.greek {
       <p class="hero-label"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAeCAYAAABdY8eZAAAEWUlEQVR4nO3be4iVRRjH8e+a1YogXYyuRH8UFdEFqUYoEP8xipGioIbtShfKoP+C0loqoyuUQVH+YVJSOZRK4BRE+UcRtGMXuwlhiIGVFdvFtLQyjUeejZellrN61t2z/j5wWN4578y8+y77nGfeZw6IiIiIiIiIiIiIiIiIiIiIiHS8rlZOqjnuGs6gIZWufTneeFRzXATcAFweUnlltK9HZDya2O4g1Gpwa/d449By4EqgjPaFiIxXE0b7AuR/vQ28FVLZpnskMsoZoOxbIZXfgdm67yIjZ2LN8VRgBXDKf7x/aEjlF8aAmuNxwEY/vCuk8qC3Wxb7CfB6SOWOmuNM4B7gDKAbWAfcG1J51c9/Djg/pHJiY+w+oD+kEv34YOB+X4JOBb4A5odUltccTwA2eNe5IZWHvc9RwEd2HpCAGX7OZAtmNccXfDzTHVL5w/ssA6YA00IqO/Z27pDKwn3yBxEZByx43Ak8ABzubXPs+Zy/xkTwMyGVr4HTgW+Amz3wDTgZOLbmeBDwGrDD2w4DfgOuG+Z0LwHXApcBR/rxspqjFSS+8uD6A3Bxo4/NdbQFPMAC6RJvH7jOG30c01Vz7PZjC9ZnWvBr09wi0iL759wWUrHsZCdjXEjlc+BR4HjgQm+z67bgaJXSv4CPPQDuDKlsD6mcF1K5pNU5ao7TgEuB+0IqffYhEFJ5xMed73N+BjwNTK85nuRdfwI2A4tDKluBdwdd+3bgvUbTYxbcQiqrQiq72jX3Xt9kkf3IhJDKLXQW+yf/FbjJDmqOlvX8CKz0QHK1L337a44WOIYr+M/3B7WvtqzS5zO2TeVvz9bMOcDjIZWfW5hjlmd4i0dhbhHp1CqwZ1cWOC6qOR4C9AAPWSZYc5zqWdYm4IiQylltLBAd4Fny7qVqSMWW4m8A19ccDwSuAhY0zh9qm8+t/nyvZ4TmFpE9DICdsOn4GQ8S9hxsVkjFijhmugU+YGlIpX+I/pOGeK+vMVbTuRZcrXjRaFvkz96WWtYWUtnS4n2cAzxpLy9stHtuEWlBM9OwbRe2hAw1x2dDKn8yRoVU1tUc3/HizdzGW2vtmaYFmJrjGuB7L5z0WtYVUvnWzzum5ph8k3HyCvjGmuOkkMqamuPzwLya44fAp8BtwGmAVZibVgLfecX3mkHvDdy/GTVHq1A3N3Rv8muy530rao5XhFS+bOPcIjKcAGgBr+a40CumM2uOvSGVJSP1jYw2jPeiLX2BPNAQUtlQc7zACwZrPQuzJfG8RvCb7MHDftctvuXkduAJwAJQ8OeLdwMvA7bMtsLD7JCKBd1/+bYV21ZjFXP7AGl6E1jvGdoCr/Y2+26tOdrS1bLX1TXHp0IqvW2aW0TGs5pjT81x8x70+6DmuLuCLCL7t44rgjTYlpEptmwdZj/b+H32CF2TiHSQTg6AtqRdP5zvytYcu3zPoJaMIiIiIiIiIiIiIiIiIiIiIiIiIiIidK5/ACNvwBjZVuIhAAAAAElFTkSuQmCC" alt="τὸ ἡγεμονικόν" style="height:0.9em;vertical-align:middle;margin-bottom:0.1em"> — La faculté directrice</p>
       <h1 class="hero-title">HEGEMONIKON</h1>
       <div class="hero-divider"></div>
-      <p class="hero-quote" id="heroQuote">« L'obstacle devient le chemin. »</p>
-      <p class="hero-quote-author" id="heroAuthor">— Marc Aurèle, Méditations</p>
+      <p class="hero-quote" id="heroQuote">« Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route. »</p>
+      <p class="hero-quote-author" id="heroAuthor">— Marc Aurèle, Pensées, V.20 (trad. Pierron, 1843)</p>
 
       <div class="hero-streak">
         <div class="streak-card">
@@ -870,7 +873,7 @@ span.greek {
       <a href="journal.html" class="ritual-card">
         <span class="ritual-icon">🌙</span>
         <div class="ritual-title">Examen du soir</div>
-        <p class="ritual-desc">Les trois questions de Sénèque. Identifier, comprendre, corriger.</p>
+        <p class="ritual-desc">Les trois questions citées par Épictète. Identifier, comprendre, corriger.</p>
         <p class="ritual-time">Soir · 10-15 min</p>
       </a>
       <a href="progres.html" class="ritual-card">
@@ -908,9 +911,9 @@ span.greek {
       </div>
       <div style="flex:1; min-width:200px;">
         <p style="font-family:'Crimson Text',serif; font-size:1.1rem; font-style:italic; color:var(--text); line-height:1.7; margin-bottom:16px;">
-          « Combien d'hommes te liront après ta mort — pense plutôt à ceux qui vivent avec toi maintenant. »
+          « Allons, mets à profit le temps qui t'est donné. »
         </p>
-        <p style="font-family:'Montserrat',sans-serif; font-size:0.55rem; color:var(--gold-dim); letter-spacing:0.15em; text-transform:uppercase;">— Marc Aurèle</p>
+        <p style="font-family:'Montserrat',sans-serif; font-size:0.55rem; color:var(--gold-dim); letter-spacing:0.15em; text-transform:uppercase;">— Marc Aurèle, Pensées, VIII.44 (trad. Pierron, 1843)</p>
         <a href="progres.html" class="btn-secondary" style="margin-top:24px; display:inline-block; font-size:0.6rem;">Voir ma progression →</a>
       </div>
     </div>
@@ -929,33 +932,33 @@ span.greek {
     <div class="maxims-list">
       <div class="maxim-item">
         <span class="maxim-num">I</span>
-        <span class="maxim-text">Distingue ce qui dépend de toi de ce qui n'en dépend pas. Agis sur le premier. Accepte le second.</span>
-        <span class="maxim-source">Épictète</span>
+        <span class="maxim-text">Parmi les choses, les unes dépendent de nous, les autres n'en dépendent pas.</span>
+        <span class="maxim-source">Épictète, Manuel, I (trad. Guyau, 1875)</span>
       </div>
       <div class="maxim-item">
         <span class="maxim-num">II</span>
-        <span class="maxim-text">Chaque matin, rappelle-toi : aujourd'hui je peux rencontrer des ingrats, des violents, des mensonges. Mais ils ne peuvent me blesser.</span>
-        <span class="maxim-source">Marc Aurèle</span>
+        <span class="maxim-text">Il faut, le matin, commencer par se dire à soi-même : Je vais me rencontrer avec un indiscret, un ingrat, un insolent, un fourbe, un envieux, un homme insociable.</span>
+        <span class="maxim-source">Marc Aurèle, Pensées, II.1 (trad. Pierron, 1843)</span>
       </div>
       <div class="maxim-item">
         <span class="maxim-num">III</span>
-        <span class="maxim-text">Médite chaque jour comme si c'était le dernier. Ni agité ni nonchalant — c'est ainsi que se forme le caractère.</span>
-        <span class="maxim-source">Sénèque</span>
+        <span class="maxim-text">La perfection des mœurs consiste à passer chaque jour comme si c'était le dernier, sans trouble, sans indolence, sans dissimulation.</span>
+        <span class="maxim-source">Marc Aurèle, Pensées, VII.69 (trad. Pierron, 1843)</span>
       </div>
       <div class="maxim-item">
         <span class="maxim-num">IV</span>
-        <span class="maxim-text">L'obstacle n'est pas contre le chemin. L'obstacle est le chemin. La résistance est le carburant de la vertu.</span>
-        <span class="maxim-source">Marc Aurèle</span>
+        <span class="maxim-text">Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route.</span>
+        <span class="maxim-source">Marc Aurèle, Pensées, V.20 (trad. Pierron, 1843)</span>
       </div>
       <div class="maxim-item">
         <span class="maxim-num">V</span>
-        <span class="maxim-text">Ne cherche pas que les événements arrivent comme tu le veux. Désire qu'ils arrivent comme ils arrivent — tu seras en paix.</span>
-        <span class="maxim-source">Épictète</span>
+        <span class="maxim-text">Ne demande pas que ce qui arrive arrive comme tu le veux, mais veux ce qui arrive comme il arrive, et tu couleras une vie heureuse.</span>
+        <span class="maxim-source">Épictète, Manuel, VIII (trad. Guyau, 1875)</span>
       </div>
       <div class="maxim-item">
         <span class="maxim-num">VI</span>
-        <span class="maxim-text">Retire-toi en toi-même autant que tu peux. Fréquente ceux qui peuvent te rendre meilleur. Admets ceux que tu peux rendre meilleurs.</span>
-        <span class="maxim-source">Sénèque</span>
+        <span class="maxim-text">Recueille-toi en toi-même, autant que possible ; fréquente ceux qui te rendront meilleur, reçois ceux que tu peux rendre tels.</span>
+        <span class="maxim-source">Sénèque, Lettres à Lucilius, VII (trad. Baillard, 1861)</span>
       </div>
     </div>
   </section>
@@ -983,29 +986,25 @@ overlay.addEventListener('click', () => {
 // ═══════════════════════════════════════
 // CITATIONS
 // ═══════════════════════════════════════
+// Textes relus dans bibliotheque-ghost/01-sources/. Pas de source, pas de citation.
 const CITATIONS = [
-  { text: "L'obstacle devient le chemin. Marche.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Au hasard tu contrôles tes pensées. Tout le reste est bruit.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Ce n'est pas que le temps manque. C'est qu'on le gaspille.", author: "Sénèque", source: "Lettres à Lucilius", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Tout dépend de toi. Seulement de toi.", author: "Épictète", source: "Manuel", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Nul ne peut te blesser sans ta permission.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Vois ce qui arrive. Tu seras toujours victorieux.", author: "Sénèque", source: "Lettres à Lucilius", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Le bonheur naît dans tes pensées. Nulle part ailleurs.", author: "Épictète", source: "Manuel", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "L'âme devient ce qu'elle côtoie chaque jour.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Commence. Le courage vient en faisant.", author: "Sénèque", source: "Lettres à Lucilius", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Ne cherche pas la paix. Construis-la en toi.", author: "Sénèque", source: "Lettres à Lucilius", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Connais tes chaînes. C'est ainsi qu'on les brise.", author: "Épictète", source: "Entretiens", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Chaque jour est une vie. Vis-le entier.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Ce qui ne peut être dit brièvement ne mérite pas d'être dit.", author: "Sénèque", source: "Lettres à Lucilius", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Supporte et abstiens-toi. C'est toute la philosophie.", author: "Épictète", source: "Entretiens", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Perds-toi dans le présent. C'est là que tu existes.", author: "Marc Aurèle", source: "Méditations", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "La fortune frappe celui qui lui fait confiance.", author: "Sénèque", source: "De la brièveté de la vie", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
+  { text: "Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route.", author: "Marc Aurèle", source: "Pensées, V.20 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
+  { text: "Or la plus honteuse perte est celle qui vient de négligence […].", author: "Sénèque", source: "Lettres à Lucilius, I (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
+  { text: "Parmi les choses, les unes dépendent de nous, les autres n'en dépendent pas.", author: "Épictète", source: "Manuel, I (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
+  { text: "Nul autre que toi, en effet, ne te lèsera si tu ne le veux, et tu ne seras lésé que si tu crois l'être.", author: "Épictète", source: "Manuel, XXX (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
+  { text: "Tu peux être invincible, si tu ne descends au combat que lorsqu'il est en ton pouvoir de vaincre.", author: "Épictète", source: "Manuel, XIX (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
+  { text: "Telles seront tes pensées habituelles, tel sera ton esprit, car l'âme prend la teinture de nos pensées.", author: "Marc Aurèle", source: "Pensées, V.16 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
+  { text: "Ce n'est point parce qu'il est difficile que nous n'osons pas ; c'est parce que nous n'osons pas, qu'il est difficile.", author: "Sénèque", source: "Lettres à Lucilius, CIV (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
+  { text: "Nulle part l'homme n'a de retraite plus tranquille, moins troublée par les affaires, que celle qu'il trouve dans son âme […].", author: "Marc Aurèle", source: "Pensées, IV.3 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
+  { text: "Hâte-toi donc de vivre, cher Lucilius, et compte chaque journée pour une vie entière.", author: "Sénèque", source: "Lettres à Lucilius, CI (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
+  { text: "Te faut-il autre chose que d'honorer, de louer les dieux, de faire du bien aux hommes, de savoir supporter et t'abstenir ?", author: "Marc Aurèle", source: "Pensées, V.33 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
+  { text: "En outre, souviens-toi que le seul temps qu'on vit, c'est le présent, un instant imperceptible ; le reste, ou on l'a vécu déjà, ou il est incertain.", author: "Marc Aurèle", source: "Pensées, III.10 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
 ];
 
 // Citation héro du jour
 const todayIdx = new Date().getDate() % CITATIONS.length;
 const heroC = CITATIONS[todayIdx];
-document.getElementById('heroQuote').textContent = `« ${heroC.text} »`;
+document.getElementById('heroQuote').textContent = `« ${heroC.text} »`;
 document.getElementById('heroAuthor').textContent = `— ${heroC.author}, ${heroC.source}`;
 
 // Grille de citations (8 aléatoires)
@@ -1026,7 +1025,7 @@ shown.forEach(c => {
   if (c.lien) { div.style.cursor='pointer'; div.onclick=()=>window.open(c.lien,'_blank'); }
   div.innerHTML = `
     <div class="citation-bar"></div>
-    <p class="citation-text">« ${c.text} »</p>
+    <p class="citation-text">« ${c.text} »</p>
     <p class="citation-author">${c.author}</p>
     <p class="citation-source">${c.source}</p>
   `;
