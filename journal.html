@@ -506,6 +506,10 @@
       .triggers-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 300px) {
+      .triggers-grid { grid-template-columns: 1fr; }
+    }
+
     .sidebar-overlay {
       display: none;
       position: fixed;
@@ -769,6 +773,19 @@ document.querySelectorAll('[data-trigger]').forEach(chip => {
     else { selectedTriggers.add(t); chip.classList.add('selected'); }
   });
 });
+
+// PAGE RESTÉE OUVERTE
+// Au retour un autre jour, la page se recharge à la bonne date.
+// Un examen commencé est gardé : il reste rattaché au jour où il a été ouvert.
+function examenCommence() {
+  return Boolean(pratique) || selectedTriggers.size > 0 ||
+    [...document.querySelectorAll('.form-container textarea, .form-container input')].some(c => c.value.trim());
+}
+function verifierJour() {
+  if (document.visibilityState === 'visible' && cleDuJour(jourDuSoir(new Date())) !== todayKey && !examenCommence()) location.reload();
+}
+document.addEventListener('visibilitychange', verifierJour);
+window.addEventListener('pageshow', verifierJour);
 
 // SAVE ENTRY
 function saveEntry() {
