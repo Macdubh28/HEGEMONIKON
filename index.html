@@ -411,82 +411,6 @@
     }
 
     /* ═══════════════════════════════════════
-       CITATIONS GRID
-    ═══════════════════════════════════════ */
-    .citations-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1px;
-      background: var(--dark-border);
-    }
-
-    .citation-card {
-      background: var(--dark-card);
-      padding: 28px 24px;
-      cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .citation-card::before {
-      content: '«';
-      position: absolute;
-      top: -10px;
-      left: 16px;
-      font-family: 'Cinzel', serif;
-      font-size: 5rem;
-      color: rgba(201,168,76,0.04);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .citation-card:hover {
-      background: #1e1c18;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-      z-index: 1;
-    }
-
-    .citation-card:hover .citation-bar {
-      width: 100%;
-    }
-
-    .citation-bar {
-      position: absolute;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      transition: width 0.4s ease;
-    }
-
-    .citation-text {
-      font-family: 'Crimson Text', serif;
-      font-size: 1rem;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-
-    .citation-author {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .citation-source {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.6rem;
-      color: var(--gold-dim);
-      letter-spacing: 0.1em;
-      margin-top: 2px;
-    }
-
-    /* ═══════════════════════════════════════
        RITUALS SECTION
     ═══════════════════════════════════════ */
     .rituals-grid {
@@ -689,10 +613,6 @@
 
       .section { padding: 48px 24px; }
 
-      .citations-grid {
-        grid-template-columns: 1fr;
-      }
-
       .rituals-grid {
         grid-template-columns: 1fr 1fr;
         gap: 12px;
@@ -731,7 +651,10 @@
 span.greek {
     font-family: 'Noto Serif', Georgia, serif !important;
     font-style: italic;
+    font-size: 1.5em;
     letter-spacing: 0.05em;
+    text-transform: none; /* le grec garde ses minuscules et ses esprits */
+    white-space: nowrap;
 }
 /* ── Citation GHOST-2 sidebar ── */
 .sidebar-citation {
@@ -804,7 +727,7 @@ span.greek {
     <div class="hero-lines"></div>
 
     <div class="hero-content">
-      <p class="hero-label"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAeCAYAAABdY8eZAAAEWUlEQVR4nO3be4iVRRjH8e+a1YogXYyuRH8UFdEFqUYoEP8xipGioIbtShfKoP+C0loqoyuUQVH+YVJSOZRK4BRE+UcRtGMXuwlhiIGVFdvFtLQyjUeejZellrN61t2z/j5wWN4578y8+y77nGfeZw6IiIiIiIiIiIiIiIiIiIiIiHS8rlZOqjnuGs6gIZWufTneeFRzXATcAFweUnlltK9HZDya2O4g1Gpwa/d449By4EqgjPaFiIxXE0b7AuR/vQ28FVLZpnskMsoZoOxbIZXfgdm67yIjZ2LN8VRgBXDKf7x/aEjlF8aAmuNxwEY/vCuk8qC3Wxb7CfB6SOWOmuNM4B7gDKAbWAfcG1J51c9/Djg/pHJiY+w+oD+kEv34YOB+X4JOBb4A5odUltccTwA2eNe5IZWHvc9RwEd2HpCAGX7OZAtmNccXfDzTHVL5w/ssA6YA00IqO/Z27pDKwn3yBxEZByx43Ak8ABzubXPs+Zy/xkTwMyGVr4HTgW+Amz3wDTgZOLbmeBDwGrDD2w4DfgOuG+Z0LwHXApcBR/rxspqjFSS+8uD6A3Bxo4/NdbQFPMAC6RJvH7jOG30c01Vz7PZjC9ZnWvBr09wi0iL759wWUrHsZCdjXEjlc+BR4HjgQm+z67bgaJXSv4CPPQDuDKlsD6mcF1K5pNU5ao7TgEuB+0IqffYhEFJ5xMed73N+BjwNTK85nuRdfwI2A4tDKluBdwdd+3bgvUbTYxbcQiqrQiq72jX3Xt9kkf3IhJDKLXQW+yf/FbjJDmqOlvX8CKz0QHK1L337a44WOIYr+M/3B7WvtqzS5zO2TeVvz9bMOcDjIZWfW5hjlmd4i0dhbhHp1CqwZ1cWOC6qOR4C9AAPWSZYc5zqWdYm4IiQylltLBAd4Fny7qVqSMWW4m8A19ccDwSuAhY0zh9qm8+t/nyvZ4TmFpE9DICdsOn4GQ8S9hxsVkjFijhmugU+YGlIpX+I/pOGeK+vMVbTuRZcrXjRaFvkz96WWtYWUtnS4n2cAzxpLy9stHtuEWlBM9OwbRe2hAw1x2dDKn8yRoVU1tUc3/HizdzGW2vtmaYFmJrjGuB7L5z0WtYVUvnWzzum5ph8k3HyCvjGmuOkkMqamuPzwLya44fAp8BtwGmAVZibVgLfecX3mkHvDdy/GTVHq1A3N3Rv8muy530rao5XhFS+bOPcIjKcAGgBr+a40CumM2uOvSGVJSP1jYw2jPeiLX2BPNAQUtlQc7zACwZrPQuzJfG8RvCb7MHDftctvuXkduAJwAJQ8OeLdwMvA7bMtsLD7JCKBd1/+bYV21ZjFXP7AGl6E1jvGdoCr/Y2+26tOdrS1bLX1TXHp0IqvW2aW0TGs5pjT81x8x70+6DmuLuCLCL7t44rgjTYlpEptmwdZj/b+H32CF2TiHSQTg6AtqRdP5zvytYcu3zPoJaMIiIiIiIiIiIiIiIiIiIiIiIiIiIidK5/ACNvwBjZVuIhAAAAAElFTkSuQmCC" alt="τὸ ἡγεμονικόν" style="height:0.9em;vertical-align:middle;margin-bottom:0.1em"> — La faculté directrice</p>
+      <p class="hero-label"><span class="greek" lang="grc">τὸ ἡγεμονικόν</span> — La faculté directrice</p>
       <h1 class="hero-title">HEGEMONIKON</h1>
       <div class="hero-divider"></div>
       <p class="hero-quote" id="heroQuote"></p>
@@ -830,26 +753,11 @@ span.greek {
   </section>
 
   <!-- ══════════════════════════════════
-       CITATIONS
-  ══════════════════════════════════ -->
-  <section class="section" id="citations">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <span class="section-title">Citations du Jour</span>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="citations-grid" id="citationsGrid">
-      <!-- Remplies par JS -->
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════
        RITUELS
   ══════════════════════════════════ -->
   <section class="section" id="rituels">
     <div class="section-header">
-      <span class="section-num">02</span>
+      <span class="section-num">01</span>
       <span class="section-title">Rituels Stoïciens</span>
       <div class="section-line"></div>
     </div>
@@ -887,7 +795,7 @@ span.greek {
   ══════════════════════════════════ -->
   <section class="section" id="calendrier">
     <div class="section-header">
-      <span class="section-num">03</span>
+      <span class="section-num">02</span>
       <span class="section-title">28 Jours de Discipline</span>
       <div class="section-line"></div>
     </div>
@@ -915,7 +823,7 @@ span.greek {
   ══════════════════════════════════ -->
   <section class="section" id="maximes">
     <div class="section-header">
-      <span class="section-num">04</span>
+      <span class="section-num">03</span>
       <span class="section-title">Lois Fondamentales</span>
       <div class="section-line"></div>
     </div>
@@ -975,53 +883,10 @@ overlay.addEventListener('click', () => {
   overlay.classList.remove('active');
 });
 
-// ═══════════════════════════════════════
-// CITATIONS
-// ═══════════════════════════════════════
-// Textes relus dans bibliotheque-ghost/01-sources/. Pas de source, pas de citation.
-const CITATIONS = [
-  { text: "Tout obstacle qui arrête une œuvre devient l'objet même de l'œuvre, et tout nous devient une route, qui s'oppose à notre route.", author: "Marc Aurèle", source: "Pensées, V.20 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Or la plus honteuse perte est celle qui vient de négligence […].", author: "Sénèque", source: "Lettres à Lucilius, I (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Parmi les choses, les unes dépendent de nous, les autres n'en dépendent pas.", author: "Épictète", source: "Manuel, I (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Nul autre que toi, en effet, ne te lèsera si tu ne le veux, et tu ne seras lésé que si tu crois l'être.", author: "Épictète", source: "Manuel, XXX (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Tu peux être invincible, si tu ne descends au combat que lorsqu'il est en ton pouvoir de vaincre.", author: "Épictète", source: "Manuel, XIX (trad. Guyau, 1875)", lien: "https://macdubh28.github.io/marc-aurele/epictete.html" },
-  { text: "Telles seront tes pensées habituelles, tel sera ton esprit, car l'âme prend la teinture de nos pensées.", author: "Marc Aurèle", source: "Pensées, V.16 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Ce n'est point parce qu'il est difficile que nous n'osons pas ; c'est parce que nous n'osons pas, qu'il est difficile.", author: "Sénèque", source: "Lettres à Lucilius, CIV (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Nulle part l'homme n'a de retraite plus tranquille, moins troublée par les affaires, que celle qu'il trouve dans son âme […].", author: "Marc Aurèle", source: "Pensées, IV.3 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "Hâte-toi donc de vivre, cher Lucilius, et compte chaque journée pour une vie entière.", author: "Sénèque", source: "Lettres à Lucilius, CI (trad. Baillard, 1861)", lien: "https://macdubh28.github.io/marc-aurele/seneque.html" },
-  { text: "Te faut-il autre chose que d'honorer, de louer les dieux, de faire du bien aux hommes, de savoir supporter et t'abstenir ?", author: "Marc Aurèle", source: "Pensées, V.33 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-  { text: "En outre, souviens-toi que le seul temps qu'on vit, c'est le présent, un instant imperceptible ; le reste, ou on l'a vécu déjà, ou il est incertain.", author: "Marc Aurèle", source: "Pensées, III.10 (trad. Pierron, 1843)", lien: "https://macdubh28.github.io/marc-aurele/marc-aurele.html" },
-];
-
 // Précepte du jour, le même que le matin et le soir
 const precepte = preceptDuJour(new Date());
 document.getElementById('heroQuote').textContent = `« ${precepte.texte} »`;
 document.getElementById('heroAuthor').textContent = `— ${precepte.reference}`;
-
-// Grille de citations (8 aléatoires)
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-const grid = document.getElementById('citationsGrid');
-const shown = shuffleArray(CITATIONS).slice(0, 8);
-shown.forEach(c => {
-  const div = document.createElement('div');
-  div.className = 'citation-card';
-  if (c.lien) { div.style.cursor='pointer'; div.onclick=()=>window.open(c.lien,'_blank'); }
-  div.innerHTML = `
-    <div class="citation-bar"></div>
-    <p class="citation-text">« ${c.text} »</p>
-    <p class="citation-author">${c.author}</p>
-    <p class="citation-source">${c.source}</p>
-  `;
-  grid.appendChild(div);
-});
 
 // ═══════════════════════════════════════
 // JOURS PRATIQUÉS (localStorage)
