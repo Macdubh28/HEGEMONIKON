@@ -490,6 +490,7 @@
 
 </main>
 
+<script src="preceptes.js"></script>
 <script>
 // MOBILE
 const menuToggle = document.getElementById('menuToggle');
@@ -504,20 +505,9 @@ const dateStr = now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric',
 document.getElementById('matinDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
 
 // CITATION DU MATIN
-// Textes relus dans bibliotheque-ghost/01-sources/. Pas de source, pas de citation.
-const MORNING_QUOTES = [
-  { text: "Il faut, le matin, commencer par se dire à soi-même : Je vais me rencontrer avec un indiscret, un ingrat, un insolent, un fourbe, un envieux, un homme insociable.", author: "Marc Aurèle, Pensées, II.1 (trad. Pierron, 1843)" },
-  { text: "Disposons donc chacune de nos journées comme si elle fermait la marche, comme si elle achevait et complétait notre vie.", author: "Sénèque, Lettres à Lucilius, XII (trad. Baillard, 1861)" },
-  { text: "Ne demande pas que ce qui arrive arrive comme tu le veux, mais veux ce qui arrive comme il arrive, et tu couleras une vie heureuse.", author: "Épictète, Manuel, VIII (trad. Guyau, 1875)" },
-  { text: "Par conséquent il faut, sur chaque chose, se faire cette question : Ceci n'est-il point chose sans nécessité ?", author: "Marc Aurèle, Pensées, IV.24 (trad. Pierron, 1843)" },
-  { text: "L'empire sur soi-même est le plus grand de tous les empires.", author: "Sénèque, Lettres à Lucilius, CXIII (trad. Baillard, 1861)" },
-  { text: "Ce qui trouble les hommes, ce ne sont pas les choses, mais leurs opinions sur les choses.", author: "Épictète, Manuel, V (trad. Guyau, 1875)" },
-];
-
-const idx = now.getDate() % MORNING_QUOTES.length;
-const q = MORNING_QUOTES[idx];
-document.getElementById('morningQuote').textContent = `« ${q.text} »`;
-document.getElementById('morningQuoteAuthor').textContent = `— ${q.author}`;
+const q = preceptDuJour(now);
+document.getElementById('morningQuote').textContent = `« ${q.texte} »`;
+document.getElementById('morningQuoteAuthor').textContent = `— ${q.reference}`;
 
 // VIRTUES
 let selectedVirtue = '';

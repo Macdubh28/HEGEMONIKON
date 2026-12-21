@@ -251,6 +251,7 @@
 
 </main>
 
+<script src="preceptes.js"></script>
 <script>
 // MOBILE
 const menuToggle = document.getElementById('menuToggle');
@@ -321,7 +322,7 @@ function render() {
   }
 
   container.innerHTML = filtered.map((e, i) => {
-    const d = new Date(e.timestamp || e.date);
+    const d = jourDeLEntree(e);
     const dateLabel = d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
     const preview = e.q1 || e.q2 || e.q3 || e.resistance || '—';
     const triggers = (e.triggers || []).filter(t => t !== 'Aucun').slice(0, 4);
@@ -341,6 +342,7 @@ function render() {
           ${e.q2 ? `<div class="entry-q"><div class="entry-q-label">En quoi ai-je été fort ?</div><div class="entry-q-text">${e.q2}</div></div>` : ''}
           ${e.q3 ? `<div class="entry-q"><div class="entry-q-label">Qu'ai-je laissé passer ?</div><div class="entry-q-text">${e.q3}</div></div>` : ''}
           ${e.intention ? `<div class="entry-q"><div class="entry-q-label">Intention du lendemain</div><div class="entry-q-text">${e.intention}</div></div>` : ''}
+          ${e.precepte ? `<div class="entry-q"><div class="entry-q-label">Le précepte du jour</div><div class="entry-q-text">« ${e.precepte.texte} »<br>— ${e.precepte.reference}</div></div>` : ''}
           ${e.resistance ? `<div class="entry-q"><div class="entry-q-label">Ce qui a résisté</div><div class="entry-q-text">${e.resistance}</div></div>` : ''}
           ${e.wisdom ? `<div class="entry-wisdom"><div class="entry-wisdom-label">Sagesse retenue</div><div class="entry-wisdom-text">${e.wisdom}</div></div>` : ''}
         </div>

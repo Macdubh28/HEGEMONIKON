@@ -83,6 +83,13 @@
     .trigger-bar-fill { height:100%; background:var(--gold-dim); transition:width 0.8s ease; }
     .trigger-count { font-family:'Cinzel',serif; font-size:0.6rem; color:var(--gold-dim); min-width:24px; text-align:right; }
 
+    .preceptes-section { margin-bottom:60px; }
+    .precepte-carte { background:var(--dark-card); border:1px solid var(--dark-border); padding:20px 24px; margin-bottom:12px; }
+    .precepte-texte { font-size:1.1rem; font-style:italic; line-height:1.6; }
+    .precepte-reference { font-size:0.9rem; color:var(--text-muted); margin:6px 0 12px; }
+    .precepte-soir { font-size:0.95rem; line-height:1.6; border-top:1px solid var(--dark-border); padding:8px 0; overflow-wrap:anywhere; }
+    .precepte-vide { font-style:italic; color:var(--text-dim); font-size:0.95rem; }
+
     @media (max-width: 768px) {
       .menu-toggle { display:flex; }
       #sidebar { transform:translateX(-100%); width:280px; }
@@ -148,6 +155,17 @@
       </div>
     </div>
 
+    <!-- PRÉCEPTES TRAVAILLÉS -->
+    <div class="preceptes-section">
+      <div class="section-title-row">
+        <span class="section-title">Préceptes travaillés</span>
+        <div class="section-line"></div>
+      </div>
+      <div id="preceptesListe">
+        <p class="precepte-vide">Aucun précepte examiné pour l'instant.</p>
+      </div>
+    </div>
+
     <!-- TRIGGERS -->
     <div class="triggers-section">
       <div class="section-title-row">
@@ -162,6 +180,7 @@
   </div>
 </main>
 
+<script src="preceptes.js"></script>
 <script>
 // MOBILE
 const menuToggle = document.getElementById('menuToggle');
@@ -198,6 +217,37 @@ for (let i = 27; i >= 0; i--) {
   if (doneDates.has(ds)) div.classList.add('done');
   div.innerHTML = `<span class="cal-day-num">${d.getDate()}</span><div class="cal-day-dot"></div>`;
   cal.appendChild(div);
+}
+
+// PRÉCEPTES TRAVAILLÉS
+// Doctrine, section 8 : une trace, sans total ni pourcentage.
+// Travaillé = examiné le soir, que l'exercice ait été fait ou non.
+const travailles = new Map();
+entries.filter(e => e.precepte && (e.pratique || e.resistance)).forEach(e => {
+  if (!travailles.has(e.precepte.id)) travailles.set(e.precepte.id, { precepte: e.precepte, soirs: [] });
+  travailles.get(e.precepte.id).soirs.push(e);
+});
+
+function bloc(balise, classe, texte) {
+  const el = document.createElement(balise);
+  el.className = classe;
+  el.textContent = texte;
+  return el;
+}
+
+if (travailles.size) {
+  document.getElementById('preceptesListe').replaceChildren(...[...travailles.values()].map(({ precepte, soirs }) => {
+    const carte = bloc('div', 'precepte-carte', '');
+    carte.append(
+      bloc('p', 'precepte-texte', `« ${precepte.texte} »`),
+      bloc('p', 'precepte-reference', `— ${precepte.reference}`),
+      ...soirs.map(e => bloc('p', 'precepte-soir', [
+        jourDeLEntree(e).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
+        { 'fait': 'Fait', 'pas-fait': 'Pas fait' }[e.pratique],
+        e.resistance,
+      ].filter(Boolean).join(' · '))));
+    return carte;
+  }));
 }
 
 // TRIGGERS CHART
